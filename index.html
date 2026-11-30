@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Happy Birthday 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   ✏️ แก้ข้อมูลทั้งหมดได้ที่ CONFIG ใน <script> ด้านล่าง
+   ===================================================== */
+:root{
+  --pink:#f06b9e; --pink-d:#e04f87; --pink-l:#ffd6e5; --pink-ll:#fff0f5;
+  --bg:#fde8ef; --card:#fffafc; --text:#5a3a47; --muted:#a07c8b;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Mali',system-ui,sans-serif;color:var(--text);
+  background:linear-gradient(180deg,#fdeef3 0%,#fbe2ea 100%);
+  display:flex;justify-content:center;overflow-x:hidden}
+.app{width:100%;max-width:430px;min-height:100dvh;position:relative;padding:28px 20px 40px}
+.screen{display:none;flex-direction:column;align-items:center;gap:16px;animation:fade .45s ease}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:24px;font-weight:700;text-align:center;margin-top:8px}
+.sub{font-size:13px;color:var(--muted);text-align:center;margin-top:-10px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 8px 24px rgba(224,79,135,.12);padding:18px;width:100%}
+.btn{border:none;font:inherit;font-weight:600;font-size:15px;cursor:pointer;border-radius:999px;
+  padding:11px 26px;background:linear-gradient(180deg,#f584ae,var(--pink-d));color:#fff;
+  box-shadow:0 4px 12px rgba(224,79,135,.35);transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:#fff;color:var(--pink-d);border:2px solid var(--pink-l);box-shadow:none}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
+.music-fab{position:fixed;top:16px;right:max(16px,calc(50% - 199px));width:40px;height:40px;border-radius:50%;
+  border:3px solid #fff;background:#fff center/cover no-repeat;font-size:0;cursor:pointer;z-index:50;
+  width:48px;height:48px;box-shadow:0 0 0 2px var(--pink-l),0 4px 12px rgba(224,79,135,.3)}
+.music-fab::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;
+  border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.music-fab.spin{animation:spin 3s linear infinite}
+
+/* splash: แตะเพื่อเปิด (ให้เพลงเริ่มได้) */
+.splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(180deg,#fdeef3,#f9d3e1);cursor:pointer;transition:opacity .6s,visibility .6s}
+.splash.hide{opacity:0;visibility:hidden}
+.splash-icon{font-size:110px;animation:wiggle 1.6s ease-in-out infinite}
+.splash-t{font-size:20px;font-weight:700;color:var(--text)}
+.splash-b{font-weight:600;color:#fff;background:linear-gradient(180deg,#f584ae,var(--pink-d));padding:11px 28px;border-radius:999px;
+  box-shadow:0 4px 12px rgba(224,79,135,.35);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+
+/* floating hearts */
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-30px;animation:float linear forwards;opacity:.7}
+@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.app>*{position:relative;z-index:1}
+
+/* ---------- LOCK ---------- */
+.lock-photo{width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(224,79,135,.2)}
+.lock-photo img{width:100%;height:100%;object-fit:cover}
+/* photo cake */
+.cake{width:100%;display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.hbd-title{font-family:'Dancing Script',cursive;font-size:46px;font-weight:700;line-height:1;color:var(--pink-d);
+  text-shadow:0 3px 0 #fff,0 6px 14px rgba(224,79,135,.3);margin-bottom:10px;animation:bob 2.6s ease-in-out infinite}
+.candles{display:flex;gap:22px;height:58px;align-items:flex-end;margin-bottom:-2px;position:relative;z-index:2}
+.candle{width:10px;height:38px;border-radius:3px;position:relative;
+  background:repeating-linear-gradient(135deg,#fff 0 6px,#f7a3c3 6px 12px)}
+.candle::before{content:'';position:absolute;left:50%;top:-20px;width:12px;height:18px;transform:translateX(-50%);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 70%,#fff 0 18%,#ffe066 30%,#ff9f1c 65%,transparent 72%);
+  animation:flicker .5s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #ffcf5a)}
+.candle:nth-child(2)::before{animation-delay:.2s}
+@keyframes flicker{from{transform:translateX(-50%) scale(1) rotate(-3deg)}to{transform:translateX(-50%) scale(1.12,1.2) rotate(3deg)}}
+.tier{position:relative;height:96px;border-radius:14px 14px 6px 6px;overflow:hidden;
+  box-shadow:0 6px 0 #f4bdd2,0 10px 18px rgba(224,79,135,.2);margin-bottom:6px;background:#fff}
+.tier img{width:100%;height:100%;object-fit:cover;display:block}
+.tier::before{content:'';position:absolute;left:0;right:0;top:0;height:24px;z-index:1;
+  background:
+    linear-gradient(#fff,#fff) top/100% 8px no-repeat,
+    radial-gradient(circle at 9px 8px,#fff 8.5px,transparent 9.5px) 0 0/22px 20px repeat-x,
+    radial-gradient(ellipse 4px 9px at 4px 12px,#fff 98%,transparent) 16px 6px/37px 24px repeat-x}
+.tier::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;z-index:1;
+  background:radial-gradient(circle at 6px 10px,#ffd6e5 5px,transparent 6px) 0 0/12px 10px repeat-x}
+.t1{width:58%}.t2{width:78%}.t3{width:98%;height:110px}
+.plate{width:100%;height:14px;border-radius:50%;background:linear-gradient(#fff,#f3dbe4);box-shadow:0 6px 14px rgba(224,79,135,.2);margin-top:-4px}
+/* จอกว้าง: เค้กซ้าย รหัสขวา */
+@media (min-width:760px){
+  .app:has(#s-lock.active){max-width:920px;display:flex;align-items:center;min-height:100dvh}
+  #s-lock.active{flex-direction:row;align-items:center;justify-content:center;gap:40px;width:100%}
+  #s-lock .cake{flex:1 1 0;max-width:460px}
+  #s-lock .lock-panel{flex:0 0 360px}
+}
+.lock-panel{background:linear-gradient(180deg,#f78bb3,#ef6a9d);border-radius:26px;padding:18px 18px 22px;width:100%;color:#fff;text-align:center}
+.lock-panel h2{font-size:18px}
+.lock-panel p{font-size:12px;opacity:.9}
+.dots{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.35);transition:.2s}
+.dots i.on{background:#fff;transform:scale(1.15)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{border:none;font:inherit;font-size:22px;font-weight:600;color:var(--pink-d);background:#fff;
+  border-radius:16px;padding:12px 0;cursor:pointer;box-shadow:0 3px 0 #f4bdd2}
+.pad button:active{transform:translateY(2px);box-shadow:none}
+.pad button.fn{background:rgba(255,255,255,.25);color:#fff;box-shadow:none;font-size:16px}
+
+/* ---------- GIFT ---------- */
+.gift-wrap{height:260px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gift{font-size:130px;animation:wiggle 1.4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(224,79,135,.3))}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-4deg)}}
+.bear{font-size:150px;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both,bob 2.4s ease-in-out .7s infinite}
+@keyframes pop{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.big-hbd{font-size:20px;font-weight:700;color:var(--pink-d);text-align:center}
+
+/* ---------- MENU ---------- */
+.menu{display:flex;flex-direction:column;gap:12px;width:100%}
+.menu button{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--pink);
+  background:#fff;border-radius:20px;padding:14px;font:inherit;font-weight:600;color:var(--pink-d);cursor:pointer;
+  box-shadow:0 4px 0 var(--pink-l);transition:transform .15s}
+.menu button:active{transform:translateY(3px);box-shadow:none}
+.menu button b{font-size:30px}
+
+/* ---------- COUNTER ---------- */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#2b2226;padding:8px;border-radius:18px;width:100%}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.stat{background:#fff;border-radius:18px;padding:14px;text-align:center;box-shadow:0 4px 0 var(--pink-l)}
+.stat b{display:block;font-size:28px;color:var(--pink-d);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted)}
+.age-badge{background:var(--pink-ll);border:2px dashed var(--pink);border-radius:16px;padding:10px 14px;text-align:center;font-weight:600;width:100%}
+
+/* ---------- LETTER ---------- */
+.envelope{font-size:110px;cursor:pointer;animation:bob 2s ease-in-out infinite}
+.letter{white-space:pre-line;line-height:1.8;font-size:15px;max-height:58vh;overflow:auto}
+.letter .typing::after{content:'|';animation:blink 1s infinite;color:var(--pink)}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- MUSIC ---------- */
+.disc{width:220px;height:220px;border-radius:50%;margin:8px 0;
+  background:radial-gradient(circle,#fff 0 11%,#e8dfe2 12% 14%,transparent 15%),
+  repeating-radial-gradient(circle,#f3eef0 0 3px,#e6dde1 3px 5px);
+  box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.disc img{position:absolute;width:46%;height:46%;border-radius:50%;object-fit:cover;border:4px solid #fff}
+.disc.playing{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song-t{font-weight:700;font-size:17px;text-align:center}
+.song-a{color:var(--muted);font-size:13px;text-align:center;margin-top:-12px}
+.progress{width:100%;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.progress input{flex:1;accent-color:var(--pink)}
+.note{font-size:12px;color:var(--muted);text-align:center}
+
+/* ---------- GALLERY ---------- */
+.gallery{display:flex;flex-direction:column;gap:14px;width:100%}
+.gallery figure{background:#fff;padding:10px 10px 6px;border-radius:18px;box-shadow:0 6px 18px rgba(224,79,135,.15)}
+.gallery figure:nth-child(odd){transform:rotate(-1.5deg)}
+.gallery figure:nth-child(even){transform:rotate(1.5deg)}
+.gallery img,.gallery video{width:100%;border-radius:12px;display:block;background:#000}
+.gallery figure:only-child{transform:none}
+.gallery figcaption{text-align:center;font-size:13px;color:var(--muted);padding-top:6px}
+
+/* ---------- PUZZLE ---------- */
+.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%;aspect-ratio:1;background:var(--pink-l);
+  padding:3px;border-radius:16px;overflow:hidden}
+.tile{background-size:300% 300%;border-radius:6px;cursor:pointer;transition:transform .15s,outline .15s}
+.tile.sel{outline:4px solid var(--pink-d);transform:scale(.93)}
+.puzzle.done{gap:0;padding:0}
+.puzzle.done .tile{border-radius:0}
+.moves{font-size:13px;color:var(--muted)}
+.prizes{display:flex;flex-direction:column;gap:8px;width:100%;background:#fff;padding:14px 16px;border-radius:18px;box-shadow:0 6px 18px rgba(224,79,135,.15)}
+.prizes:empty{display:none}
+.prizes h3{margin:0 0 2px;font-size:15px;text-align:center;color:var(--pink-d)}
+.prizes span{font-size:15px}
+#spinBtn:disabled{opacity:.5;cursor:default}
+.pz-bar{display:flex;justify-content:space-between;align-items:center;width:100%;font-weight:700;font-size:15px}
+.wallet{background:#fff;color:var(--pink-d);padding:6px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(224,79,135,.15)}
+.wallet.bump{animation:bump .6s}
+@keyframes bump{30%{transform:scale(1.25)}}
+.reward{font-size:30px;font-weight:700;color:var(--pink-d);margin:6px 0}
+
+/* ---------- WHEEL ---------- */
+.wheel-box{position:relative;width:min(290px,100%);aspect-ratio:1}
+/* มือถือจอเล็ก: เว้นที่ด้านบนให้ปุ่มเพลงไม่ทับหัวข้อ */
+@media (max-width:480px){ .app{padding-top:68px} }
+/* iPad / แท็บเล็ต: ขยายทุกอย่างให้ใหญ่ขึ้น (ยกเว้นหน้าใส่รหัสที่เป็น 2 คอลัมน์อยู่แล้ว) */
+@media (min-width:700px){
+  .app:not(:has(#s-lock.active)){zoom:1.3}
+  .modal .card{zoom:1.3}
+  .music-fab{right:max(16px,calc(50% - 270px));zoom:1.2}
+}
+.wheel-box canvas{width:100%;height:100%;transition:transform 4.5s cubic-bezier(.17,.67,.12,1)}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--pink-d);z-index:2;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+
+/* ---------- MODAL ---------- */
+.modal{position:fixed;inset:0;background:rgba(60,30,40,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+.modal.show{display:flex}
+.modal .card{max-width:340px;text-align:center;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.modal h3{margin-bottom:8px}
+.modal p{margin-bottom:14px;color:var(--pink-d);font-weight:600;font-size:18px}
+.modal img{width:100%;border-radius:12px;margin-bottom:12px}
+
+/* confetti */
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:90;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<div class="splash" id="splash">
+  <div class="splash-icon">💌</div>
+  <div class="splash-t">มีอะไรบางอย่างมาส่งถึงเธอ</div>
+  <div class="splash-b">แตะเพื่อเปิด 💗</div>
+</div>
+<button class="music-fab" id="musicFab" title="เพลง">🎵</button>
+
+<div class="app">
+
+  <!-- 1) LOCK -->
+  <section class="screen active" id="s-lock">
+    <div class="cake">
+      <div class="hbd-title">Happy Birthday</div>
+      <div class="candles"><span class="candle"></span><span class="candle"></span><span class="candle"></span></div>
+      <div class="tier t1"><img src="photos/cake1.jpg" alt=""></div>
+      <div class="tier t2"><img src="photos/cake2.jpg" alt=""></div>
+      <div class="tier t3"><img src="photos/cake3.jpg" alt=""></div>
+      <div class="plate"></div>
+    </div>
+    <div class="lock-panel">
+      <h2>กรอกรหัสผ่าน</h2>
+      <p id="hint"></p>
+      <div class="dots" id="dots"></div>
+      <div class="pad" id="pad"></div>
+    </div>
+  </section>
+
+  <!-- 2) GIFT -->
+  <section class="screen" id="s-gift">
+    <h1>ของขวัญพิเศษ</h1>
+    <p class="sub" id="giftSub">แตะที่กล่องเพื่อเปิดของขวัญ</p>
+    <div class="gift-wrap" id="giftWrap"><div class="gift">🎁</div></div>
+    <div class="big-hbd" id="hbd" style="display:none"></div>
+    <button class="btn" id="giftNext" style="display:none" onclick="go('menu')">เปิดดูเลย 💗</button>
+  </section>
+
+  <!-- 3) MENU -->
+  <section class="screen" id="s-menu">
+    <h1>เลือกเมนู</h1>
+    <div class="menu">
+      <button onclick="go('counter')"><b>🎂</b>นับตั้งแต่วันที่เธอเกิด</button>
+      <button onclick="go('letter')"><b>💌</b>ข้อความถึงเจ้าของวันเกิด</button>
+      <button onclick="go('music')"><b>🎶</b>เพลงสำหรับเธอ</button>
+      <button onclick="go('memory')"><b>📸</b>ความทรงจำ</button>
+      <button onclick="go('puzzle')"><b>🧩</b>ต่อจิ๊กซอว์</button>
+      <button onclick="go('wheel')"><b>🎡</b>วงล้อสุ่มตามใจ</button>
+    </div>
+  </section>
+
+  <!-- 4) COUNTER -->
+  <section class="screen" id="s-counter">
+    <h1>ตั้งแต่วันที่เธอเกิด</h1>
+    <p class="sub" id="birthText"></p>
+    <div class="strip"><img src="photos/strip1.jpg" alt=""><img src="photos/strip2.jpg" alt=""><img src="photos/strip3.jpg" alt=""><img src="photos/strip4.jpg" alt=""></div>
+    <div class="stats">
+      <div class="stat"><b id="cD">0</b><small>วัน</small></div>
+      <div class="stat"><b id="cH">0</b><small>ชั่วโมง</small></div>
+      <div class="stat"><b id="cM">0</b><small>นาที</small></div>
+      <div class="stat"><b id="cS">0</b><small>วินาที</small></div>
+    </div>
+    <div class="age-badge" id="ageBadge"></div>
+    <button class="btn ghost" onclick="go('menu')">ย้อนกลับ</button>
+  </section>
+
+  <!-- 5) LETTER -->
+  <section class="screen" id="s-letter">
+    <h1>ข้อความถึงเธอ</h1>
+    <p class="sub">แตะซองจดหมายเพื่อเปิดอ่าน</p>
+    <div class="envelope" id="envelope">💌</div>
+    <div class="card" id="letterCard" style="display:none"><div class="letter"><span id="letterText" class="typing"></span></div></div>
+    <button class="btn ghost" onclick="go('menu')">ย้อนกลับ</button>
+  </section>
+
+  <!-- 6) MUSIC -->
+  <section class="screen" id="s-music">
+    <h1>เพลงสำหรับเธอ</h1>
+    <div class="song-t" id="songT"></div>
+    <div class="song-a" id="songA"></div>
+    <div class="disc" id="disc"><img id="discImg" alt=""></div>
+    <div class="progress"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="100" value="0" step="0.1"><span id="tDur">0:00</span></div>
+    <button class="btn wide" id="playBtn">▶ เล่นเพลง</button>
+    <p class="note" id="musicNote"></p>
+    <button class="btn ghost wide" onclick="go('menu')">ย้อนกลับ</button>
+  </section>
+
+  <!-- 7) MEMORY -->
+  <section class="screen" id="s-memory">
+    <h1>ความทรงจำ</h1>
+    <p class="sub">ทุกช่วงเวลาที่มีเธอ</p>
+    <div class="gallery" id="gallery">
+      <figure><video id="memVideo" src="videos/memory.mp4" controls muted playsinline preload="metadata"></video></figure>
+    </div>
+    <button class="btn ghost" onclick="document.getElementById('memVideo').pause();go('menu')">ย้อนกลับ</button>
+  </section>
+
+  <!-- 8) PUZZLE -->
+  <section class="screen" id="s-puzzle">
+    <h1>ต่อจิ๊กซอว์</h1>
+    <p class="sub">คลิกชิ้นที่ 1 แล้วคลิกชิ้นที่ 2 เพื่อสลับตำแหน่ง</p>
+    <div class="pz-bar"><span id="pzLevel">ด่าน 1/3</span><span class="wallet" id="wallet">💰 เงินเก็บ 0 บาท</span></div>
+    <div class="puzzle" id="puzzle"></div>
+    <div class="moves" id="moves">สลับไปแล้ว 0 ครั้ง</div>
+    <div class="row">
+      <button class="btn" onclick="shufflePuzzle()">เริ่มใหม่</button>
+      <button class="btn ghost" onclick="peek()">ดูรูปเต็ม</button>
+      <button class="btn ghost" onclick="go('menu')">ย้อนกลับ</button>
+    </div>
+  </section>
+
+  <!-- 9) WHEEL -->
+  <section class="screen" id="s-wheel">
+    <h1>วงล้อสุ่มตามใจ</h1>
+    <p class="sub">หมุนเลย แล้วพี่จะทำให้ตามนั้น 🥰</p>
+    <div class="wheel-box"><div class="pointer"></div><canvas id="wheel" width="580" height="580"></canvas></div>
+    <div class="moves" id="spinLeft"></div>
+    <button class="btn" id="spinBtn">หมุนวงล้อ</button>
+    <div class="prizes" id="prizes"></div>
+    <button class="btn ghost" onclick="go('menu')">ย้อนกลับ</button>
+  </section>
+</div>
+
+<div class="modal" id="modal"><div class="card"><h3 id="mTitle"></h3><div id="mBody"></div><button class="btn" onclick="closeModal()">โอเค</button></div></div>
+
+<script>
+/* =====================================================
+   ✏️  แก้ไขข้อมูลตรงนี้
+   ===================================================== */
+const CONFIG = {
+  name: "ที่รัก",                                // ชื่อแฟน
+  birth: "2005-12-01T00:00:00+07:00",            // เกิด 1 ธันวาคม 2548
+  passcode: "011248",                            // รหัสผ่าน (วัน/เดือน/ปี พ.ศ. 2 หลัก)
+  hint: "คำใบ้: วันเกิดของเธอ (ววดดปป)",
+
+  // ใส่รูปในโฟลเดอร์ photos/ แล้วเปลี่ยนชื่อไฟล์ตรงนี้ (เพิ่ม/ลดได้)
+  photos: ["photos/1.jpg","photos/2.jpg","photos/3.jpg","photos/4.jpg","photos/5.jpg","photos/6.jpg"],
+  captions: ["วันแรกที่เจอกัน","รอยยิ้มที่ชอบที่สุด","ทริปของเรา","วันธรรมดาที่พิเศษ","เธอน่ารักเสมอ","ขอบคุณที่อยู่ตรงนี้"],
+  // จิ๊กซอว์ 3 ด่าน (เล่นทีละรูป) + เงินรางวัลต่อรูป
+  puzzlePhotos: ["photos/puzzle1.jpg","photos/puzzle2.jpg","photos/puzzle3.jpg"],
+  puzzleReward: 50,
+
+  // เพลงจากไฟล์ในโฟลเดอร์ music/ (เปลี่ยนเพลง = ใส่ไฟล์ใหม่แล้วแก้ชื่อไฟล์ตรงนี้)
+  song: { title: "ชีวิตคืออะไร?", artist: "THE TOYS", file: "music/winter.mp3", cover: "music/cover.jpg" },
+
+  letter:
+`Happy birthday นะคนเก่ง 🎂
+
+ขอบคุณที่เกิดมาและเข้ามาอยู่ในชีวิตกัน
+ขอบคุณสำหรับทุกเสียงหัวเราะ ทุกกำลังใจ
+และทุกวันธรรมดาที่กลายเป็นวันพิเศษเพราะมีเธอ
+
+ขอให้ปีนี้เป็นปีที่ดีที่สุดของเธอ
+มีความสุขมาก ๆ สุขภาพแข็งแรง
+อยากได้อะไรขอให้ได้ อยากทำอะไรขอให้สำเร็จ
+
+เค้าจะอยู่ข้าง ๆ เธอแบบนี้ไปนาน ๆ นะ
+รักเธอที่สุดเลย 💗`,
+
+  wheelSpins: 7,                                 // หมุนได้กี่ครั้ง (ผลไม่ซ้ำกัน)
+  wheel: ["ซื้อของให้ 1 ชิ้น","เลี้ยงชานม","พาไปกินของอร่อย","พาไปเที่ยว","ตามใจ 1 วัน","ไปกอด","ดูหนังเรื่องที่อยากดู","บัตรขอได้ 1 อย่าง"],
+};
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+const birth = new Date(CONFIG.birth);
+
+/* ---- placeholder when a photo is missing ---- */
+function placeholder(i){
+  const c = document.createElement('canvas'); c.width = 600; c.height = 600;
+  const g = c.getContext('2d');
+  const hues = [[255,182,206],[255,205,178],[214,190,255],[184,224,255],[255,214,232],[200,240,214]];
+  const [r,gg,b] = hues[i % hues.length];
+  const grd = g.createLinearGradient(0,0,600,600);
+  grd.addColorStop(0,`rgb(${r},${gg},${b})`); grd.addColorStop(1,'#fff0f5');
+  g.fillStyle = grd; g.fillRect(0,0,600,600);
+  g.font = '160px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('💗',300,250);
+  g.fillStyle = '#b05a7c'; g.font = '600 34px Mali, sans-serif';
+  g.fillText(`ใส่รูป ${CONFIG.photos[i % CONFIG.photos.length] || ''}`,300,420);
+  return c.toDataURL();
+}
+function photoSrc(i){ return CONFIG.photos[i % CONFIG.photos.length]; }
+function setPhoto(img, i){
+  img.onerror = () => { img.onerror = null; img.src = placeholder(i); };
+  img.src = photoSrc(i);
+}
+document.querySelectorAll('img[data-photo]').forEach(img => setPhoto(img, +img.dataset.photo));
+
+/* ---- navigation ---- */
+function go(name){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('#s-' + name).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (name === 'puzzle' && !puzzleReady) initPuzzle();
+}
+
+/* ---- floating hearts ---- */
+setInterval(() => {
+  const h = document.createElement('span');
+  h.textContent = ['💗','💕','🩷','✨','💖'][Math.random()*5|0];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = 12 + Math.random()*18 + 'px';
+  h.style.animationDuration = 6 + Math.random()*6 + 's';
+  $('#hearts').appendChild(h);
+  setTimeout(() => h.remove(), 12000);
+}, 900);
+
+function confetti(n = 90){
+  const colors = ['#f06b9e','#ffd6e5','#ffc857','#a0e7e5','#b4a7f5','#fff'];
+  for (let i = 0; i < n; i++){
+    const c = document.createElement('div'); c.className = 'confetti';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.background = colors[Math.random()*colors.length|0];
+    c.style.animationDuration = 2 + Math.random()*2.5 + 's';
+    c.style.animationDelay = Math.random()*.6 + 's';
+    c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5500);
+  }
+}
+
+/* ---- modal ---- */
+function showModal(title, html){ $('#mTitle').textContent = title; $('#mBody').innerHTML = html; $('#modal').classList.add('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); }
+
+/* ---- 1) LOCK ---- */
+let code = '';
+$('#hint').textContent = CONFIG.hint;
+$('#dots').innerHTML = '<i></i>'.repeat(CONFIG.passcode.length);
+['1','2','3','4','5','6','7','8','9','⌫','0','✓'].forEach(k => {
+  const b = document.createElement('button'); b.textContent = k;
+  if (k === '⌫' || k === '✓') b.className = 'fn';
+  b.onclick = () => press(k);
+  $('#pad').appendChild(b);
+});
+function press(k){
+  if (k === '⌫') code = code.slice(0,-1);
+  else if (k === '✓') return check();
+  else if (code.length < CONFIG.passcode.length) code += k;
+  $('#dots').querySelectorAll('i').forEach((d,i) => d.classList.toggle('on', i < code.length));
+  if (code.length === CONFIG.passcode.length) setTimeout(check, 200);
+}
+function check(){
+  if (code === CONFIG.passcode){ go('gift'); }
+  else {
+    const d = $('#dots'); d.classList.add('shake');
+    setTimeout(() => { d.classList.remove('shake'); code = ''; d.querySelectorAll('i').forEach(x => x.classList.remove('on')); }, 450);
+  }
+}
+
+/* ---- 2) GIFT ---- */
+function ageOn(date){
+  let a = date.getFullYear() - birth.getFullYear();
+  const m = date.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && date.getDate() < birth.getDate())) a--;
+  return a;
+}
+$('#giftWrap').onclick = () => {
+  $('#giftWrap').innerHTML = '<div class="bear">🧸</div>';
+  $('#giftWrap').onclick = null;
+  $('#giftSub').textContent = 'ของขวัญชิ้นนี้ให้เธอนะ';
+  // อายุที่กำลังฉลอง: ถ้าวันนี้วันเกิดใช้อายุปัจจุบัน ถ้ายังไม่ถึงให้ใช้อายุที่จะครบในวันเกิดครั้งถัดไป
+  const now = new Date();
+  const isBday = now.getDate() === birth.getDate() && now.getMonth() === birth.getMonth();
+  const age = isBday ? ageOn(now) : ageOn(now) + 1;
+  $('#hbd').innerHTML = `สุขสันต์วันเกิด ${CONFIG.name} 🎉<br>ครบ ${age} ปีแล้วนะ`;
+  $('#hbd').style.display = $('#giftNext').style.display = '';
+  confetti();
+  startMusic();
+};
+
+/* ---- 4) COUNTER ---- */
+const thMonths = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+$('#birthText').textContent = `นับจากวันที่ ${birth.getDate()} ${thMonths[birth.getMonth()]} ${birth.getFullYear()+543}`;
+function tick(){
+  const now = new Date();
+  let s = Math.max(0, Math.floor((now - birth)/1000));
+  $('#cD').textContent = Math.floor(s/86400).toLocaleString();
+  $('#cH').textContent = Math.floor(s%86400/3600);
+  $('#cM').textContent = Math.floor(s%3600/60);
+  $('#cS').textContent = s%60;
+  const next = new Date(birth); next.setFullYear(now.getFullYear());
+  if (next < now && !(next.toDateString() === now.toDateString())) next.setFullYear(now.getFullYear()+1);
+  const isToday = now.getDate() === birth.getDate() && now.getMonth() === birth.getMonth();
+  if (isToday) $('#ageBadge').textContent = `🎂 วันนี้วันเกิดเธอ! ครบ ${ageOn(now)} ปีแล้ว`;
+  else {
+    const left = Math.ceil((next - now)/86400000);
+    $('#ageBadge').textContent = `อายุ ${ageOn(now)} ปี · อีก ${left} วันจะถึงวันเกิด 🎂`;
+  }
+}
+tick(); setInterval(tick, 1000);
+
+/* ---- 5) LETTER ---- */
+$('#envelope').onclick = () => {
+  $('#envelope').style.display = 'none';
+  $('#letterCard').style.display = '';
+  const t = $('#letterText'); let i = 0;
+  const chars = [...CONFIG.letter];
+  const iv = setInterval(() => {
+    t.textContent += chars[i++] || '';
+    if (i >= chars.length){ clearInterval(iv); t.classList.remove('typing'); }
+  }, 45);
+};
+
+/* ---- 6) MUSIC ---- */
+$('#songT').textContent = CONFIG.song.title;
+$('#songA').textContent = CONFIG.song.artist;
+$('#discImg').src = CONFIG.song.cover;
+$('#musicFab').style.backgroundImage = `url(${CONFIG.song.cover})`;
+const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}` : '0:00';
+
+// เล่นเพลงจากไฟล์ในเว็บ (วนซ้ำ)
+let wantPlay = true, tapped = false;   // wantPlay = อยากให้เล่นตั้งแต่เข้าเว็บ
+const song = new Audio(CONFIG.song.file);
+song.loop = true; song.preload = 'auto';
+song.addEventListener('play', () => syncMusic(true));
+song.addEventListener('pause', () => syncMusic(false));
+song.addEventListener('error', () => $('#musicNote').textContent = `เล่นเพลงไม่ได้ — ไม่พบไฟล์ ${CONFIG.song.file}`);
+function isPlaying(){ return !song.paused; }
+function playMusic(){ wantPlay = true; song.play().catch(() => syncMusic(false)); }
+function pauseMusic(){ wantPlay = false; song.pause(); }
+function toggleMusic(){ isPlaying() ? pauseMusic() : playMusic(); }
+function startMusic(){ if (wantPlay) playMusic(); }
+$('#splash').onclick = () => { tapped = true; playMusic(); $('#splash').classList.add('hide'); };
+function syncMusic(on){
+  $('#disc').classList.toggle('playing', on);
+  $('#musicFab').classList.toggle('spin', on);
+  $('#playBtn').textContent = on ? '❚❚ หยุดเพลง' : '▶ เล่นเพลง';
+}
+setInterval(() => {
+  const d = song.duration, c = song.currentTime;
+  $('#tCur').textContent = fmt(c); $('#tDur').textContent = fmt(d);
+  if (d) $('#seek').value = c / d * 100;
+}, 500);
+$('#seek').oninput = e => { if (song.duration) song.currentTime = e.target.value/100 * song.duration; };
+$('#playBtn').onclick = toggleMusic;
+$('#musicFab').onclick = toggleMusic;
+
+/* ---- 7) MEMORY ---- */
+// คลิปความทรงจำไม่มีเสียง → เพลงในเว็บเล่นต่อไปพร้อมคลิปได้เลย
+
+/* ---- 8) PUZZLE ---- */
+let puzzleReady = false, order = [], selected = null, moves = 0, puzzleImg = '', level = 0, solved = false;
+// เงินเก็บ + ด่านที่ได้เงินไปแล้ว เก็บไว้ในเบราว์เซอร์ (เปิดเว็บใหม่ยังอยู่)
+const store = {
+  get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let money = store.get('bd_money', 0), paid = store.get('bd_paid', []);
+function showWallet(bump){
+  $('#wallet').textContent = `💰 เงินเก็บ ${money} บาท`;
+  if (bump){ const w = $('#wallet'); w.classList.remove('bump'); void w.offsetWidth; w.classList.add('bump'); }
+}
+function initPuzzle(){
+  puzzleReady = true;
+  // เริ่มที่ด่านแรกที่ยังไม่ผ่าน
+  const n = CONFIG.puzzlePhotos.length;
+  level = [...Array(n).keys()].find(i => !paid.includes(i)) ?? 0;
+  showWallet(); loadLevel(level);
+}
+function loadLevel(i){
+  level = i; solved = false;
+  $('#pzLevel').textContent = `ด่าน ${i+1}/${CONFIG.puzzlePhotos.length}`;
+  const src = CONFIG.puzzlePhotos[i], test = new Image();
+  test.onload = () => { puzzleImg = src; shufflePuzzle(); };
+  test.onerror = () => { puzzleImg = placeholder(i); shufflePuzzle(); };
+  test.src = src;
+}
+function nextLevel(){ closeModal(); loadLevel(level + 1); }
+function replayAll(){ closeModal(); loadLevel(0); }
+function shufflePuzzle(){
+  order = [...Array(9).keys()];
+  do { for (let i = 8; i > 0; i--){ const j = Math.random()*(i+1)|0; [order[i],order[j]] = [order[j],order[i]]; } }
+  while (order.every((v,i) => v === i));
+  moves = 0; selected = null; solved = false; renderPuzzle();
+}
+function renderPuzzle(){
+  const p = $('#puzzle'); p.innerHTML = ''; p.classList.remove('done');
+  order.forEach((piece, pos) => {
+    const t = document.createElement('div'); t.className = 'tile' + (selected === pos ? ' sel' : '');
+    t.style.backgroundImage = `url("${puzzleImg}")`;
+    t.style.backgroundPosition = `${(piece%3)*50}% ${Math.floor(piece/3)*50}%`;
+    t.onclick = () => pick(pos);
+    p.appendChild(t);
+  });
+  $('#moves').textContent = `สลับไปแล้ว ${moves} ครั้ง`;
+}
+function pick(pos){
+  if (solved) return;
+  if (selected === null){ selected = pos; return renderPuzzle(); }
+  if (selected !== pos){ [order[selected], order[pos]] = [order[pos], order[selected]]; moves++; }
+  selected = null; renderPuzzle();
+  if (order.every((v,i) => v === i)) winLevel();
+}
+function winLevel(){
+  solved = true;
+  $('#puzzle').classList.add('done'); confetti(60);
+  const n = CONFIG.puzzlePhotos.length, last = level === n - 1, R = CONFIG.puzzleReward;
+  const firstTime = !paid.includes(level);
+  if (firstTime){ paid.push(level); money += R; store.set('bd_paid', paid); store.set('bd_money', money); showWallet(true); }
+  const got = firstTime ? `<div class="reward">+${R} บาท 💸</div><p>ได้รับเงิน ${R} บาท!</p>` : `<p>(ด่านนี้รับเงินไปแล้วนะ)</p>`;
+  const sum = `<p>ต่อเสร็จใน ${moves} ครั้ง · เงินเก็บตอนนี้ <b>${money} บาท</b></p>`;
+  const btn = last
+    ? `<p>🎉 ผ่านครบทั้ง ${n} ด่านแล้ว!</p><button class="btn ghost" onclick="replayAll()">เล่นใหม่ตั้งแต่ด่าน 1</button>`
+    : `<button class="btn" onclick="nextLevel()">ไปด่านที่ ${level + 2} ➜</button>`;
+  setTimeout(() => showModal(last ? 'เก่งที่สุด! 🏆' : `ผ่านด่าน ${level + 1}! 🧩`, got + sum + btn), 600);
+}
+function peek(){ showModal('รูปเต็ม', `<img src="${puzzleImg}" alt="">`); }
+
+/* ---- 9) WHEEL ---- */
+const wc = $('#wheel'), wg = wc.getContext('2d'), N = CONFIG.wheel.length, R = 290;
+function drawWheel(){
+  const seg = 2*Math.PI/N;
+  CONFIG.wheel.forEach((label, i) => {
+    wg.beginPath(); wg.moveTo(R,R);
+    wg.arc(R,R,R-6, -Math.PI/2 + i*seg, -Math.PI/2 + (i+1)*seg);
+    const got = won.includes(i);   // ช่องที่ได้ไปแล้ว = สีเทา + ✓
+    wg.fillStyle = got ? '#e9dde2' : (i%2 ? '#ffd6e5' : '#f584ae'); wg.fill();
+    wg.strokeStyle = '#fff'; wg.lineWidth = 4; wg.stroke();
+    wg.save(); wg.translate(R,R); wg.rotate(-Math.PI/2 + (i+.5)*seg);
+    wg.textAlign = 'right'; wg.textBaseline = 'middle';
+    wg.fillStyle = got ? '#a8939b' : (i%2 ? '#c2427a' : '#fff');
+    // ย่อตัวอักษรถ้าข้อความยาวจนชนหัวใจตรงกลาง
+    const text = (got ? '✓ ' : '') + label, maxW = R - 28 - 52;
+    let fs = 26; do { wg.font = `600 ${fs}px Mali, sans-serif`; } while (wg.measureText(text).width > maxW && --fs > 14);
+    wg.fillText(text, R-28, 0); wg.restore();
+  });
+  wg.beginPath(); wg.arc(R,R,38,0,2*Math.PI); wg.fillStyle = '#fff'; wg.fill();
+  wg.font = '40px serif'; wg.textAlign = 'center'; wg.fillText('💗',R,R+2);
+}
+// ผลที่ได้แล้วเก็บไว้ในเบราว์เซอร์ หมุนได้ CONFIG.wheelSpins ครั้ง ผลไม่ซ้ำกัน
+let won = store.get('bd_wheel', []).filter(i => i < N);
+const MAX_SPINS = Math.min(CONFIG.wheelSpins, N);
+function showSpins(){
+  const left = MAX_SPINS - won.length;
+  $('#spinLeft').textContent = left > 0 ? `หมุนได้อีก ${left} ครั้ง` : `หมุนครบ ${MAX_SPINS} ครั้งแล้ว 🎉`;
+  $('#spinBtn').disabled = left <= 0;
+  $('#prizes').innerHTML = won.length
+    ? `<h3>ของที่ได้แล้ว</h3>` + won.map((i, k) => `<span>${k+1}. 🎁 ${CONFIG.wheel[i]}</span>`).join('')
+    : '';
+  wg.clearRect(0, 0, wc.width, wc.height); drawWheel();
+}
+document.fonts.ready.then(showSpins); showSpins();
+let rot = 0, spinning = false;
+$('#spinBtn').onclick = () => {
+  if (spinning || won.length >= MAX_SPINS) return; spinning = true;
+  const pool = [...Array(N).keys()].filter(i => !won.includes(i));
+  const win = pool[Math.random()*pool.length|0], seg = 360/N;
+  const target = 360 - (win*seg + seg/2) + (Math.random()-.5)*seg*.6;
+  rot += 360*6 + ((target - rot%360) + 360) % 360;
+  wc.style.transform = `rotate(${rot}deg)`;
+  setTimeout(() => {
+    spinning = false; confetti(50);
+    won.push(win); store.set('bd_wheel', won); showSpins();
+    const rest = MAX_SPINS - won.length;
+    const list = won.map((i, k) => `${k+1}. ${CONFIG.wheel[i]}`).join('<br>');
+    showModal('ผลลัพธ์ของวงล้อคือ...', `<p class="reward">${CONFIG.wheel[win]} 🎁</p>`
+      + `<p class="moves">${rest > 0 ? `หมุนได้อีก ${rest} ครั้ง` : 'หมุนครบแล้ว รอรับของได้เลย 💗'}</p>`
+      + `<p><b>ของที่ได้แล้ว</b><br>${list}</p>`);
+  }, 4700);
+};
+</script>
+</body>
+</html>
